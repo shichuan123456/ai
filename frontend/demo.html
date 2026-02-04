@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>羽翼智能 - 完整演示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f8f8f8;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 667px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .status-bar {
+            height: 20px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            font-size: 11px;
+            align-items: center;
+        }
+
+        .app-container {
+            height: calc(100% - 70px);
+            overflow-y: auto;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 首页样式 */
+        .header-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: white;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            margin-right: 15px;
+        }
+
+        .username {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .level {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px;
+            background: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .section {
+            padding: 15px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .ability-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ability-name {
+            width: 50px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            margin: 0 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s;
+        }
+
+        .progress-value {
+            width: 30px;
+            text-align: right;
+            font-size: 12px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quick-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .quick-item:active {
+            transform: scale(0.95);
+        }
+
+        .quick-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .quick-text {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* TabBar */
+        .tabbar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+        }
+
+        .tab {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #667eea;
+        }
+
+        .tab-icon {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+
+        /* 视频页面 */
+        .video-list {
+            padding: 15px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .video-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .score-badge {
+            background: #e6f4ff;
+            color: #667eea;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        /* 场馆页面 */
+        .venue-card {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .venue-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .venue-info {
+            padding: 12px;
+        }
+
+        .venue-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .venue-address {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .venue-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .venue-price {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .upload-box {
+            background: #f8f8f8;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 15px;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            width: calc(100% - 30px);
+            margin: 15px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>📶 🔋</span>
+        </div>
+
+        <div class="app-container">
+            <!-- 首页 -->
+            <div id="page-home" class="page active">
+                <div class="header-card">
+                    <div class="user-info">
+                        <div class="avatar">👤</div>
+                        <div>
+                            <div class="username">张三</div>
+                            <div class="level">中级爱好者</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">分析次数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">48</div>
+                        <div class="stat-label">训练小时</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">23</div>
+                        <div class="stat-label">打卡天数</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">能力评估</div>
+                    <div class="ability-item">
+                        <div class="ability-name">力量</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                        <div class="progress-value">75</div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">速度</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 68%"></div>
+                        </div>
+                        <div class="progress-value">68</div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">技巧</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 82%"></div>
+                        </div>
+                        <div class="progress-value">82</div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">耐力</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                        <div class="progress-value">70</div>
+                    </div>
+                    <div class="ability-item">
+                        <div class="ability-name">战术</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <div class="progress-value">65</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">快速开始</div>
+                    <div class="quick-grid">
+                        <div class="quick-item" onclick="switchPage('video')">
+                            <div class="quick-icon">📹</div>
+                            <div class="quick-text">视频分析</div>
+                        </div>
+                        <div class="quick-item" onclick="switchPage('venue')">
+                            <div class="quick-icon">🏐</div>
+                            <div class="quick-text">场馆预订</div>
+                        </div>
+                        <div class="quick-item" onclick="switchPage('training')">
+                            <div class="quick-icon">💪</div>
+                            <div class="quick-text">训练计划</div>
+                        </div>
+                        <div class="quick-item" onclick="switchPage('community')">
+                            <div class="quick-icon">👥</div>
+                            <div class="quick-text">训练社区</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 视频页面 -->
+            <div id="page-video" class="page">
+                <div class="section">
+                    <div class="section-title">📹 视频分析</div>
+                    <div class="upload-box" onclick="alert('在实际应用中，这里会打开视频选择器')">
+                        <div class="upload-icon">📱</div>
+                        <div>点击上传视频</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 8px;">支持MP4格式</div>
+                    </div>
+                    <button class="btn-primary" onclick="showAnalyzing()">开始分析</button>
+                </div>
+
+                <div class="video-list">
+                    <div class="section-title">最近分析</div>
+                    <div class="video-card">
+                        <div class="video-title">杀球技术分析</div>
+                        <div class="video-meta">
+                            <span>2小时前</span>
+                            <span class="score-badge">评分: 85</span>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title">高远球教学</div>
+                        <div class="video-meta">
+                            <span>昨天</span>
+                            <span class="score-badge">评分: 78</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 训练页面 -->
+            <div id="page-training" class="page">
+                <div class="section">
+                    <div class="section-title">💪 训练计划</div>
+                    <div class="video-card">
+                        <div class="video-title">初级杀球强化</div>
+                        <div style="margin: 10px 0;">
+                            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;">
+                                <span>进度</span>
+                                <span style="color: #667eea;">65%</span>
+                            </div>
+                            <div class="progress-bar" style="height: 8px; margin: 0;">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                        <div class="video-meta">
+                            <span>📅 28天</span>
+                            <span>💪 周3次</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="alert('训练计划生成器\n\n可以根据:\n- 水平选择\n- 训练目标\n- 周训练天数\n- 单次训练时长\n\n生成个性化训练方案')">生成新计划</button>
+                </div>
+            </div>
+
+            <!-- 社区页面 -->
+            <div id="page-community" class="page">
+                <div class="section">
+                    <div class="section-title">👥 训练社区</div>
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; color: white; text-align: center; margin-bottom: 15px;">
+                        <div style="font-size: 32px; font-weight: bold; margin-bottom: 5px;">7</div>
+                        <div style="font-size: 12px; opacity: 0.9;">连续打卡天数</div>
+                    </div>
+
+                    <div class="video-card">
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div class="avatar" style="width: 40px; height: 40px; margin-right: 10px;">👤</div>
+                            <div style="flex: 1;">
+                                <div style="font-size: 13px; font-weight: bold;">李四</div>
+                                <div style="font-size: 11px; color: #999;">2小时前</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 13px; margin-bottom: 10px;">今天练习了两小时杀球，感觉力量提升很明显！💪</div>
+                        <div style="display: flex; gap: 15px; font-size: 12px; color: #999;">
+                            <span onclick="this.innerHTML='👍 24'; this.style.color='#667eea'" style="cursor: pointer;">👍 23</span>
+                            <span>💬 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 场馆页面 -->
+            <div id="page-venue" class="page">
+                <div style="padding: 15px;">
+                    <div class="section-title">🏐 附近场馆</div>
+                    <div class="venue-card">
+                        <div class="venue-image">🏟️</div>
+                        <div class="venue-info">
+                            <div class="venue-name">奥体中心羽毛球馆</div>
+                            <div class="venue-address">📍 朝阳区体育馆路1号</div>
+                            <div class="venue-footer">
+                                <span>⭐ 4.8 (156评)</span>
+                                <span class="venue-price">¥80/小时</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-image">🏸</div>
+                        <div class="venue-info">
+                            <div class="venue-name">羽毛球俱乐部</div>
+                            <div class="venue-address">📍 朝阳区建国路88号</div>
+                            <div class="venue-footer">
+                                <span>⭐ 4.5 (98评)</span>
+                                <span class="venue-price">¥60/小时</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 用户页面 -->
+            <div id="page-user" class="page">
+                <div class="header-card">
+                    <div class="user-info">
+                        <div class="avatar">👤</div>
+                        <div>
+                            <div class="username">张三</div>
+                            <div class="level">中级爱好者</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="video-card">
+                        <div class="video-title">📹 我的视频</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 5px;">12个视频分析记录</div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title">💪 我的训练</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 5px;">2个进行中的计划</div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title">🏐 我的预订</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 5px;">3个场馆预订记录</div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-title">⚙️ 设置</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 5px;">个人信息、通知设置</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabbar">
+            <div class="tab active" onclick="switchPage('home')">
+                <div class="tab-icon">🏠</div>
+                <div>首页</div>
+            </div>
+            <div class="tab" onclick="switchPage('video')">
+                <div class="tab-icon">📹</div>
+                <div>视频</div>
+            </div>
+            <div class="tab" onclick="switchPage('training')">
+                <div class="tab-icon">💪</div>
+                <div>训练</div>
+            </div>
+            <div class="tab" onclick="switchPage('community')">
+                <div class="tab-icon">👥</div>
+                <div>社区</div>
+            </div>
+            <div class="tab" onclick="switchPage('user')">
+                <div class="tab-icon">👤</div>
+                <div>我的</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin: 20px; color: #999; font-size: 13px;">
+        <p>✨ <strong>羽翼智能 MVP 演示</strong></p>
+        <p style="margin-top: 8px;">这是一个完整功能演示，实际项目需要使用 HBuilderX 或 UniApp CLI 运行</p>
+        <p style="margin-top: 8px;">项目位置: <code style="background: #f0f0f0; padding: 2px 6px; border-radius: 3px;">C:\workspace\ai-yuqiu\frontend</code></p>
+    </div>
+
+    <script>
+        function switchPage(pageName) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+            // 显示目标页面
+            document.getElementById('page-' + pageName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function showAnalyzing() {
+            alert('🤖 AI分析模拟\n\n正在分析您的动作...\n\n分析内容:\n✓ 摆臂角度\n✓ 转体幅度\n✓ 击球点高度\n✓ 步伐稳定性\n\n评分: 85/100\n\n问题:\n- 摆臂不够充分\n- 转体不足');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+	"pages": [
+		{
+			"path": "pages/home/index",
+			"style": {
+				"navigationBarTitleText": "羽翼智能",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/video/index",
+			"style": {
+				"navigationBarTitleText": "视频分析",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/training/index",
+			"style": {
+				"navigationBarTitleText": "训练计划",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/community/index",
+			"style": {
+				"navigationBarTitleText": "训练社区",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/venue/index",
+			"style": {
+				"navigationBarTitleText": "场馆预订",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/user/index",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/video/upload",
+			"style": {
+				"navigationBarTitleText": "上传视频",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/video/analysis",
+			"style": {
+				"navigationBarTitleText": "分析报告",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/training/detail",
+			"style": {
+				"navigationBarTitleText": "训练详情",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		},
+		{
+			"path": "pages/venue/detail",
+			"style": {
+				"navigationBarTitleText": "场馆详情",
+				"navigationBarBackgroundColor": "#1890ff",
+				"navigationBarTextStyle": "white"
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#7A7E83",
+		"selectedColor": "#1890ff",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/home/index",
+				"iconPath": "static/tabbar/home.png",
+				"selectedIconPath": "static/tabbar/home-active.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/video/index",
+				"iconPath": "static/tabbar/video.png",
+				"selectedIconPath": "static/tabbar/video-active.png",
+				"text": "视频分析"
+			},
+			{
+				"pagePath": "pages/training/index",
+				"iconPath": "static/tabbar/training.png",
+				"selectedIconPath": "static/tabbar/training-active.png",
+				"text": "训练"
+			},
+			{
+				"pagePath": "pages/community/index",
+				"iconPath": "static/tabbar/community.png",
+				"selectedIconPath": "static/tabbar/community-active.png",
+				"text": "社区"
+			},
+			{
+				"pagePath": "pages/user/index",
+				"iconPath": "static/tabbar/user.png",
+				"selectedIconPath": "static/tabbar/user-active.png",
+				"text": "我的"
+			}
+		]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "羽翼智能",
+		"navigationBarBackgroundColor": "#1890ff",
+		"backgroundColor": "#F8F8F8"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"name": "yuqiu-badminton",
+	"version": "1.0.0",
+	"description": "羽翼智能 - AI智能羽毛球私教平台",
+	"main": "main.js",
+	"scripts": {
+		"dev:h5": "cross-env NODE_ENV=development UNI_PLATFORM=h5 vue-cli-service serve",
+		"build:h5": "cross-env NODE_ENV=production UNI_PLATFORM=h5 vue-cli-service build",
+		"dev:mp-weixin": "cross-env NODE_ENV=development UNI_PLATFORM=mp-weixin vue-cli-service build --watch",
+		"build:mp-weixin": "cross-env NODE_ENV=production UNI_PLATFORM=mp-weixin vue-cli-service build",
+		"dev:app": "cross-env NODE_ENV=development UNI_PLATFORM=app-plus vue-cli-service build --watch"
+	},
+	"dependencies": {
+		"vue": "^2.6.14",
+		"vuex": "^3.6.2"
+	},
+	"devDependencies": {
+		"@vue/cli-service": "^4.5.0",
+		"cross-env": "^7.0.3",
+		"sass": "^1.32.0",
+		"sass-loader": "^10.1.0"
+	},
+	"keywords": [
+		"uniapp",
+		"badminton",
+		"ai",
+		"sports"
+	],
+	"author": "",
+	"license": "ISC"
+}
